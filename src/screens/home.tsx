@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surface,
     padding: wp("4%"),
     borderRadius: wp("2.5%"),
-    borderWidth: 1,
+    borderWidth: 2,
     borderColor: Colors.border,
     gap: hp("2%"),
     marginBottom: hp("3%")
