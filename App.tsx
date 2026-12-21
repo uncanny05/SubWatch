@@ -4,7 +4,7 @@ import Signup from "./src/screens/auth/signup";
 import Login from "./src/screens/auth/login";
 
 export default function App() {
-  return <Login />;
+  return <Home />;
 }
 
 const styles = StyleSheet.create({
