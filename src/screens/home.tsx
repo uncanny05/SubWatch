@@ -45,7 +45,7 @@ export default function Home() {
           <View>
             <Ionicons name="checkmark-circle-sharp" size={wp("10%")} color={Colors.primary} />
           </View>
-          <View>
+          <View style={styles.infoCardTextContainer}>
             <Text style={styles.infoCardValue}>8</Text>
             <Text style={styles.infoCardLabel}>Active Payments</Text>
           </View>
@@ -55,7 +55,7 @@ export default function Home() {
           <View>
             <Ionicons name="time" size={wp("10%")} color={Colors.warning} />
           </View>
-          <View>
+          <View style={styles.infoCardTextContainer}>
             <Text style={styles.infoCardValue}>3</Text>
             <Text style={styles.infoCardLabel}>Due soon</Text>
           </View>
@@ -167,6 +167,11 @@ const styles = StyleSheet.create({
     fontSize: wp("3.2%"),
     color: Colors.textSecondary,
     fontFamily: "Regular",
+    flexShrink: 1,
+  },
+  infoCardTextContainer: {
+    flex: 1,
+    minWidth: 0,
   },
   upcomingSection: {
     flex: 1,

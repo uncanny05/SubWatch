@@ -13,8 +13,14 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { InputField } from "../../components/auth/InputField";
 import { MyButton } from "../../components/common/MyButton";
+import {useNavigation} from "@react-navigation/native"
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import { AuthStack } from "../../utils/types";
+
+type SignupType = NativeStackNavigationProp<AuthStack, "Signup">;
 
 export default function Signup() {
+  const navigation = useNavigation<SignupType>();
   return (
     <SafeAreaView style={styles.container}>
       <Image
@@ -69,7 +75,7 @@ export default function Signup() {
       </View>
       <View style={styles.bottomView}>
         <Text style={styles.bottomText}>Already have an account?</Text>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.navigate("Login")}>
           <Text style={styles.bottomLink}>Log In</Text>
         </TouchableOpacity>
       </View>

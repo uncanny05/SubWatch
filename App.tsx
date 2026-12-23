@@ -2,9 +2,11 @@ import { StyleSheet, Text, View } from "react-native";
 import Home from "./src/screens/home";
 import Signup from "./src/screens/auth/signup";
 import Login from "./src/screens/auth/login";
+import AddPayment from "./src/screens/addPayment";
 import {useFonts} from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import RootNavigator from "./src/navigation/RootNavigator";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -28,7 +30,7 @@ export default function App() {
     return null
   }
 
-  return <Home />;
+  return <RootNavigator />;
 }
 
 const styles = StyleSheet.create({
