@@ -29,16 +29,16 @@ const styles = StyleSheet.create({
     label: {
         fontSize: wp("4%"),
         color: Colors.lightPrimary,
-        fontWeight: "600",
+        fontFamily: "SemiBold",
     },
     primaryAmount: {
         fontSize: wp("7%"),
         color: Colors.surface,
-        fontWeight: "bold",
+        fontFamily: "Bold",
     },
     secondaryInfo: {
         fontSize: wp("4"),
         color: Colors.lightPrimary,
-        fontWeight: "600",
+        fontFamily: "Medium",
     },
 })

@@ -32,6 +32,7 @@ export default function Home() {
         
         <TouchableOpacity style={styles.notificationBtn}>
           <Ionicons name="notifications-outline" size={30} color="black" />
+          <View style={styles.notificationDot}></View>
         </TouchableOpacity>
       </View>
 
@@ -116,19 +117,32 @@ const styles = StyleSheet.create({
     alignItems: "center"
   },
   brandName: {
-    fontSize: hp("3.2%"),
-    fontWeight: "bold",
-    color: Colors.text
+    fontSize: hp("3%"),
+    fontFamily: "Bold",
+    color: Colors.text,
+    
   },
   notificationBtn: {
     backgroundColor: Colors.surface,
     alignItems: "center",
     justifyContent: "center",
-    height: 60,
+    width: wp("10%"),
     aspectRatio: 1,
-    borderRadius: 30,
+    borderRadius: wp("5%"),
     borderColor: Colors.border,
-    borderWidth: 2
+    borderWidth: 2,
+    position: "relative",
+  },
+  notificationDot: {
+    backgroundColor: Colors.danger,
+    height: 10,
+    width: 10,
+    borderRadius: 5,
+    position: "absolute",
+    top: 9,
+    right: 9,
+    borderWidth: 1,
+    borderColor: Colors.surface,
   },
   infoCardContainer: {
     flexDirection: "row",
@@ -147,11 +161,12 @@ const styles = StyleSheet.create({
   },
   infoCardValue: {
     fontSize: wp("6%"),
-    fontWeight: "bold"
+    fontFamily: "Bold",
   },
   infoCardLabel: {
     fontSize: wp("3.2%"),
-    color: Colors.textSecondary
+    color: Colors.textSecondary,
+    fontFamily: "Regular",
   },
   upcomingSection: {
     flex: 1,
@@ -167,12 +182,12 @@ const styles = StyleSheet.create({
   upcomingTitle: {
     fontSize: wp("5%"),
     color: Colors.text,
-    fontWeight: "bold"
+    fontFamily: "Bold",
   },
   seeAllText: {
     fontSize: wp("4%"),
     color: Colors.primary,
-    fontWeight: "600"
+    fontFamily: "Medium",
   },
   paymentsList: {
     flex: 1,

@@ -63,11 +63,12 @@ const styles = StyleSheet.create({
         flexShrink: 1,
     },
     paymentName: {
-        fontSize: wp("4.2%"),
-        fontWeight: "bold",
+        fontSize: wp("4%"),
+        fontFamily: "Bold",
     },
     dueDateText: {
-        fontSize: wp("3.2%"),
+        fontSize: wp("3%"),
+        fontFamily: "Regular",
     },
     dueDateIndicator: {
         height: 14,
@@ -91,7 +92,7 @@ const styles = StyleSheet.create({
         maxWidth: "40%",
     },
     amountText: {
-        fontSize: wp("4.5%"),
-        fontWeight: "bold",
+        fontSize: wp("4%"),
+        fontFamily: "Bold",
     },
 })
