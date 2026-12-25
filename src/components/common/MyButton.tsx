@@ -15,9 +15,12 @@ type MyButtonProp = {
     onPress?: () => void;   
 }
 
-export function MyButton({title, color, colorText, image, border}: MyButtonProp) {
+export function MyButton({title, color, colorText, image, border, onPress}: MyButtonProp) {
     return (
-        <TouchableOpacity style={[styles.signupBtn, (color && {backgroundColor: color}), (border && {borderWidth: 2, borderColor: Colors.border})]}>
+        <TouchableOpacity 
+        style={[styles.signupBtn, (color && {backgroundColor: color}), (border && {borderWidth: 2, borderColor: Colors.border})]}
+        onPress={onPress}
+        >
            {image && <Image
                 style={{ height: 35, width: 35 }}
                 source={image}

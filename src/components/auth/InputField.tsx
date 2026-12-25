@@ -2,6 +2,7 @@ import {View, Text, TextInput, StyleSheet, TouchableOpacity, KeyboardTypeOptions
 import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "../../utils/colors";
 import {widthPercentageToDP as wp, heightPercentageToDP as hp} from "react-native-responsive-screen"
+import { useState } from "react";
 
 type IoniconsName = keyof typeof Ionicons.glyphMap;
 
@@ -11,12 +12,16 @@ type InputFieldProp = {
     isPassword?: boolean;
     onPress?: () => void;
     keyboardType?: KeyboardTypeOptions;
+    onBlur?: () => void;
+    onChangeText?: (text: string) => void;
+    value?: string;
 }
 
 
-export function InputField({placeholder, icon, onPress, isPassword, keyboardType}: InputFieldProp) {
+export function InputField({placeholder, icon, onPress, onBlur, onChangeText, value, isPassword, keyboardType}: InputFieldProp) {
+  const [isFocused, setIsFocused] = useState(false);
     return (
-         <View style={styles.inputView}>
+         <View style={[styles.inputView, {borderColor: isFocused ? Colors.primaryLight : Colors.border}]}>
             <Ionicons
             style={styles.inputIcon}
             name={icon}
@@ -29,6 +34,13 @@ export function InputField({placeholder, icon, onPress, isPassword, keyboardType
                 onPress={onPress} 
                 secureTextEntry={isPassword}
                 keyboardType={keyboardType}
+                onFocus={() => setIsFocused(true)}
+                onBlur={() => {
+                  setIsFocused(false);
+                  onBlur?.();
+                }}
+                value={value}
+                onChangeText={onChangeText}
             />
 
            { isPassword && <TouchableOpacity>

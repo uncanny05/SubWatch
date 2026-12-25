@@ -6,7 +6,7 @@ import AppScreens from "./AppNavigator";
 
 const AppNav = createNativeStackNavigator();
 
-const isLoggedIn = true;
+const isLoggedIn = false;
 
 export default function RootNavigator() {
     return (
